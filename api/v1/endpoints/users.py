@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 # Importamos la infraestructura
 from core.database import get_db
-from schemas.user import (
+from schemas.user import (  
     UserCreate,
     UserDeleteResponse,
     UserItemResponse,

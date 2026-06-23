@@ -1,6 +1,8 @@
 from fastapi import APIRouter
-from AlekTours.api.v1.endpoints import reservations, users, hotels, categories, clients
+from api.v1.endpoints import reservations, users, hotels, categories, clients
 from api.v1.endpoints import categories
+
+from api.v1 import auth
 
 
 api_router=APIRouter()
@@ -18,3 +20,5 @@ tags=["Reservas"])
 
 api_router.include_router(users.router, prefix="/users",
 tags=["Usuarios"])
+
+api_router.include_router(auth.router, prefix="/auth", tags=["/auth"])

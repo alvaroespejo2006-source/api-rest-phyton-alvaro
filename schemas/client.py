@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field
 from typing import List, Optional
-from AlekTours.schemas.reservation import OrderOut
 
 
 # 1. Esquema Base: Lo que es común a todos

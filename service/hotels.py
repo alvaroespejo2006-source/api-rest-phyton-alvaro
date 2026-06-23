@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-from AlekTours.models.hotel import Hotel
-from AlekTours.schemas.hotel import HotelCreate, HotelUpdate
+from models.hotel import Hotel
+from schemas.hotel import HotelCreate, HotelUpdate
 from fastapi import HTTPException, status
 from models.hotel import Hotel
 

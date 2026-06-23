@@ -1,42 +1,52 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, EmailStr, Field
 from typing import List, Optional
 
-# 1. Esquema Base: Lo que es común a todos
+
+# Schema base alineado con models/user.py
 class UserBase(BaseModel):
-    id: int =Field(...,ge=0,examples=[10])
-    nombre: str =Field(...,max_length=70,min_length=3, example="Jennifer Andrea")
-    email: str =Field(...,max_length=70,min_length=3, example="jennifer@example.com")
-    
-# 2. Esquema de Entrada: Lo que recibimos para crear un nuevo producto
+    username: str = Field(..., max_length=50, min_length=3, example="juanpablo")
+    email: EmailStr = Field(..., example="juan@example.com")
+
+
 class UserCreate(UserBase):
-    pass
+    password: str = Field(..., min_length=6, example="secreto123")
 
-# 3. Esquema de Actualización: Lo que podemos modificar
+
 class UserUpdate(BaseModel):
-    id: Optional[int] =Field(...,ge=0,examples=[10])
-    nombre: Optional[str] =Field(None,max_length=70,min_length=3, example="Jennifer Andrea")
-    email: Optional[str] =Field(None,max_length=70,min_length=3, example="jennifer@example.com")
+    username: Optional[str] = Field(None, max_length=50, min_length=3)
+    email: Optional[EmailStr] = None
+    is_active: Optional[bool] = None
 
-# 4. Esquema de Salida: Lo que ve el cliente
-class UserOut(UserBase):
-    id:int
-    
-    #Para base de datos
+
+class UserOut(BaseModel):
+    id: int
+    username: str
+    email: str
+    is_active: bool
+
     class Config:
-        from_attributes= True
+        from_attributes = True
+
 
 class UserDeleteResponse(BaseModel):
     message: str
 
+
 class UserItemResponse(BaseModel):
     success: bool
-    message: str    
+    message: str
     data: UserOut
 
     class Config:
         from_attributes = True
 
+
 class UserListResponse(BaseModel):
     success: bool
-    message: str    
-    data: List[UserOut] 
+    message: str
+    data: List[UserOut]
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str

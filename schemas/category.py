@@ -1,7 +1,5 @@
 from pydantic import BaseModel, Field
 from typing import List, Optional
-from AlekTours.schemas.hotel import ProductOut
-
 
 # 1. Esquema Base: Lo que es común a todos
 class CategoryBase(BaseModel):

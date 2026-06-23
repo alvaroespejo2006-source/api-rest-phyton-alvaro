@@ -10,4 +10,4 @@ class Client(Base):
     email = Column(String(100), unique=True, nullable=False)
 
     # Relación virtual: Un cliente tiene muchas órdenes
-    orders = relationship("Order", back_populates="client")
+    reservations = relationship("Reservation", back_populates="client")

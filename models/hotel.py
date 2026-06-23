@@ -16,4 +16,4 @@ class Hotel(Base):
     categoria_id = Column(Integer, ForeignKey("categorias.id", ondelete="CASCADE"), nullable=False)
 
     # 2. La Relación Virtual en Python (Para navegar entre objetos)
-    category = relationship("Category", back_populates="hotels")
+    category = relationship("Category", back_populates="products")

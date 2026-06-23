@@ -3,10 +3,10 @@ from typing import List, Optional
 
 # 1. Esquema Base: Lo que es común a todos
 class HotelBase(BaseModel):
-    nombre: str =Field(...,max_length=70,min_length=3, example="Jennifer Andrea")
+    nombre: str =Field(...,max_length=70,min_length=3, example="Nombre_hotel")
     stock: int=Field(...,ge=0,examples=[10])
     precio:float=Field(...,ge=0,examples=[2030.5])
-    categoria_id: int #Agregamos el campo de categoría para relacionar el producto con su categoría (FK)
+    categoria_id: int=Field(examples=[1]) #Agregamos el campo de categoría para relacionar el producto con su categoría (FK)
     
 # 2. Esquema de Entrada: Lo que recibimos para crear un nuevo producto
 class HotelCreate(HotelBase):

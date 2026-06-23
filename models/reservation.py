@@ -2,6 +2,8 @@
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 from core.database import Base
+from sqlalchemy import Column, Integer, String, ForeignKey
+
 
 class Reservation(Base):
     __tablename__ = "reservas"

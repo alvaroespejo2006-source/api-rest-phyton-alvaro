@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field
 from typing import List, Optional
-from schemas.client import ClientOut
 
 
 # 1. Esquema Base: Lo que es común a todos
